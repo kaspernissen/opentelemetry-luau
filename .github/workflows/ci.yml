@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  LUAU_VERSION: "0.751"
+  LUNE_VERSION: "0.11.2"
+  ROJO_VERSION: "7.8.1"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools" && cd "$RUNNER_TEMP/tools"
+          curl -sSfL -o luau.zip "https://github.com/luau-lang/luau/releases/download/$LUAU_VERSION/luau-ubuntu.zip"
+          curl -sSfL -o lune.zip "https://github.com/lune-org/lune/releases/download/v$LUNE_VERSION/lune-$LUNE_VERSION-linux-x86_64.zip"
+          curl -sSfL -o rojo.zip "https://github.com/rojo-rbx/rojo/releases/download/v$ROJO_VERSION/rojo-$ROJO_VERSION-linux-x86_64.zip"
+          for f in *.zip; do unzip -oq "$f"; done
+          chmod +x luau-analyze lune rojo
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Types, tests and documentation
+        run: scripts/check.sh
+      - name: Build the example
+        run: rojo build examples/basic -o example.rbxl

@@ -10,4 +10,4 @@ if command -v "$ANALYZE" > /dev/null; then
 	"$ANALYZE" "$file" || exit 1
 	echo "types ok"
 fi
-"$LUNE" run tests/run
+"$LUNE" run tests/run && "$LUNE" run tests/docs
