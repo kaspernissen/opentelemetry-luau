@@ -1,0 +1,15 @@
+{
+  "name": "opentelemetry-luau-example",
+  "tree": {
+    "$className": "DataModel",
+    "HttpService": { "$properties": { "HttpEnabled": true } },
+    "ServerScriptService": {
+      "OpenTelemetry": { "$path": "../../src" },
+      "Main": { "$path": "Main.server.luau" }
+    },
+    "Workspace": {
+      "Baseplate": { "$className": "Part", "$properties": { "Anchored": true, "Size": [200, 4, 200], "Position": [0, -2, 0] } },
+      "Coin": { "$className": "Part", "$properties": { "Anchored": true, "Size": [4, 4, 4], "Position": [0, 2, -20], "Color": [1, 0.8, 0.1] } }
+    }
+  }
+}

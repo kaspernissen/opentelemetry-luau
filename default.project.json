@@ -1,0 +1,4 @@
+{
+  "name": "opentelemetry-luau",
+  "tree": { "$path": "src" }
+}

@@ -1,0 +1,8 @@
+[package]
+name = "kaspernissen/opentelemetry-luau"
+description = "OpenTelemetry for Roblox: traces, logs and metrics from your Luau game to any OTLP backend. Community project."
+version = "0.1.0"
+license = "Apache-2.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "server"
+include = ["src", "src/**", "default.project.json", "wally.toml", "LICENSE", "README.md"]
