@@ -139,11 +139,13 @@ local round = tracer:startSpan("round", {
 
 local shot = tracer:startSpan("shot", { parent = round })
 shot:setAttribute("game.weapon", "bow")
-shot:setStatus("error", "missed")
+shot:setAttribute("game.shot.outcome", "miss")
 shot:finish()
 
 round:finish()
 ```
+
+A miss is a normal result of playing, so it is an attribute. Keep `setStatus("error")` for when the game itself fails, such as a data store call that gave up. Otherwise your error rate measures how well people aim.
 
 `withSpan` does the bookkeeping for you. The span is active while the function runs, so spans and logs made inside belong to it. It ends when the function does, and an error is recorded on the span and then thrown on.
 
